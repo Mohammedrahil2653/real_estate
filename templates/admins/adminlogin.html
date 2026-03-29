@@ -1,0 +1,32 @@
+{% extends 'base/main.html' %}
+
+{% block content %}
+{% load static %}
+<section id="login" class="login-section">
+    <br><br><br><br>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5">
+                <div class="section-title">
+                    <h2>Admin Login</h2>
+                    <p>Enter your credentials below:</p>
+                    <p>Use Username and Password as <span style="color: rgb(79, 42, 165);"><b>admin</b></span></p>
+                </div>
+                <form action="" method="post">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="username" id="username" placeholder="Your username"
+                            required>
+                    </div>
+                    <div class="form-group mt-3">
+                        <input type="password" class="form-control" name="password" id="password"
+                            placeholder="Your Password" required>
+                    </div>
+                    <div class="text-center mt-4"><button type="submit" class="btn btn-primary">Login</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

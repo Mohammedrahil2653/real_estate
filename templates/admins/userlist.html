@@ -1,0 +1,58 @@
+{% extends 'admins/adminbase.html' %}
+
+{% block content %}
+{% load static %}
+<style>
+    .table{
+        margin-left: 20%;
+    }
+    
+</style>
+<section id="datatable" class="datatable-section">
+    <br><br><br>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="section-title">
+                    
+                </div>
+                <table class="table table-bordered">
+                    <center><h2>User Data Table</h2></center>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                         {% for user in users %}
+                        <tr>
+                            <th>{{ user.id }}</th>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td> 
+                            <td>{{ user.phone }}</td>
+                            <td>{{ user.address }}</td>
+                            <td>{% if user.is_active %}
+                                    Activated
+                                {% else %}
+                                    Waiting
+                                {% endif %}        
+                            </td>
+                            <td>
+                                <a href="/userActivate/?id={{user.id}}" class="btn btn-sm btn-primary">Activate</a>
+                                <a href="/userDeactivate/?id={{ user.id }}" class="btn btn-sm btn-danger">Deactivate</a>
+                            </td>
+                        </tr>
+                         {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

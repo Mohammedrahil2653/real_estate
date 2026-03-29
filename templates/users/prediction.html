@@ -1,0 +1,40 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+{% block contents %}
+
+<div class="container">
+    <h2 class="mt-5">House Information Form</h2>
+    <form method="post" class="mx-auto" style="max-width: 500px;">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="houseAge">X2 House Age:</label>
+            <input type="number" class="form-control form-control-sm" id="houseAge" name="houseAge" required>
+        </div>
+        <div class="form-group">
+            <label for="distanceMRT">X3 Distance to the Nearest MRT Station:</label>
+            <input type="number" class="form-control form-control-sm" id="distanceMRT" name="distanceMRT" required>
+        </div>
+        <div class="form-group">
+            <label for="convenienceStores">X4 Number of Convenience Stores:</label>
+            <input type="number" class="form-control form-control-sm" id="convenienceStores" name="convenienceStores" required>
+        </div>
+        <div class="form-group">
+            <label for="latitude">X5 Latitude:</label>
+            <input type="number" step="any" class="form-control form-control-sm" id="latitude" name="latitude" required>
+        </div>
+        <div class="form-group">
+            <label for="longitude">X6 Longitude:</label>
+            <input type="number" step="any" class="form-control form-control-sm" id="longitude" name="longitude" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Submit</button>
+    </form>
+    <div class="text-center mt-4">
+        <h5>The Result is:</h5>
+        <h3 style="color: red;">{{ prediction }} <span style="color: yellow;">per unit area</span></h3>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+{% endblock %}
